@@ -44,7 +44,7 @@ for file in Path("doc").glob("*.md"):
 # 2D matrix of shape (num_chunks, embedding_dim): each row is one chunk's vector
 chunk_vectors= embed(chunks)
 print(f"indexed {len(chunks)} chunks ")
-print(chunk_vectors)
+
 
 # Finds the top-k chunks most similar to `question` using cosine similarity:
 #   cosine_sim = (A . B) / (||A|| * ||B||)   (1 = same direction, 0 = unrelated, -1 = opposite)
@@ -67,3 +67,12 @@ def retrieve(question , k=3 ):
    # [::-1] reverses to highest -> lowest; [:k] keeps the top k matches.
    return [chunks[i] for i in np.argsort(scores)[::-1][:k]]
 
+
+while True:
+    question = input("Ask:")
+    context="\n\n".join(retrieve(question))
+    prompt=f"""Answer based on the context below only . if u dont know say i dont know 
+Context:{context}
+
+Question : {question}"""
+    print("\n" + ask_llm(prompt) +"\n")
